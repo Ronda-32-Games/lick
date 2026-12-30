@@ -43,3 +43,4 @@ Publishing, BotFather, hub card and posts need Ignacio's separate OK.
   recharge kept, pause without a time jump, demo not skippable from the pond. Download 0.86 MB with OGG. Commits 6b2e1bc and following.
 - L4: no separate reviewer for the replay contract: tampering is covered by tests/rules and tests/server. Pending: Ignacio's play test on his phone
   (aim, wasps noticed in time, music after 4 rounds), self-test on a real iPhone, publishing (separate OK), deleting `spike/`.
+- L5: Engram mirror pending (its project detection is ambiguous from this workspace); this file is the source.
