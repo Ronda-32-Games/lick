@@ -12,8 +12,9 @@ A Ronda 32 mini-game with Ranuli, the studio's frog: one tap shoots his tongue a
 - **One tap, one lick**, in the direction of the tap. The tongue recharges in 0.9 s.
 - Points per lick: 1, 3, 10, 25, 50 and 100 for 1 to 6 flies (100 for more). Waiting for a line pays.
 - **Wasps** stop the tongue and cost 3 seconds. Flies in front of the wasp still count. One from 8 s, two from 25 s, three from 42 s.
+- **Moments:** a golden fly at 12 s doubles its lick; a chili at 24 s frees the tongue for 4 s, through wasps too; a conga of six flies lines up at 41 s; the last 10 s count double.
 - Ranking: score, then biggest lick, then who got there first.
-- The seed fixes the first flies, the wasps and the queue of replacement flies, so the Daily is the same for everyone.
+- The seed fixes the first flies, the wasps, the moments and the queue of replacement flies, so the Daily is the same for everyone.
 
 ## Layout
 
