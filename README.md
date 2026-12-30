@@ -4,7 +4,7 @@ A Ronda 32 mini-game with Ranuli, the studio's frog: one tap shoots his tongue a
 
 - Approved design: `docs/briefs/2026-12-30-lick-design.md`
 - Rule values: `src/rules/config.json`
-- Status: runs locally; not published.
+- Play: https://t.me/ronda32games_bot/lick (Telegram, with the Daily) or https://ronda-32-games.github.io/lick/ (browser, practice only)
 
 ## How it plays
 
@@ -50,6 +50,6 @@ Art and sound: `tools/art/` (Blender for `ranuli.py`, `groove.py`, `bugs.py`; th
 | `?tutorial` | `startapp=tutorial` | shows the demo again |
 | `?selftest` | `startapp=selftest` | replays the reference rounds on this phone: PASS or FAIL |
 
-## Publishing (pending the owner's OK)
+## Publishing
 
-Create the public repository, add the `CLOUDFLARE_API_TOKEN`, `BOT_TOKEN` and `STATS_TOKEN` secrets, turn on Pages, push `main`, register `lick` in BotFather, add the game to the hub. Update `FIRST_DAILY` in `src/rules/daily.ts` to the launch day so the Daily starts at #1.
+Every push to `main` runs the tests and then publishes the page (GitHub Pages) and the server (Cloudflare Worker `lick-api`, database `lick`). It needs the `CLOUDFLARE_API_TOKEN`, `BOT_TOKEN` and `STATS_TOKEN` secrets.

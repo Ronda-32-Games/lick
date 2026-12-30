@@ -1,6 +1,6 @@
 # Design: Lick!, new game
 
-- Status: **approved by Ignacio on 2026-12-30**. Built locally; publishing needs a separate OK.
+- Status: **approved by Ignacio on 2026-12-30**. Publishing approved the same day.
 - Date: 2026-12-30 | Engine: web (TypeScript + canvas), Cloudflare Worker + D1, Telegram Mini App
 - Why: Ranuli is the studio's face and has no game of his own. With Lick!, each Ranuli video also promotes a game.
 

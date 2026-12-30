@@ -47,3 +47,4 @@ Publishing, BotFather, hub card and posts need Ignacio's separate OK.
 - L6 (2026-12-30, his words): "loos sonidos bajate de galeria publica están medio tristes los del jeugo y la musica tmb perdon". Song and effects replaced by CC0 recordings (CREDITS.md); two other songs to compare on the local server with ?song=goofy and ?song=fridge.
 - L7 (2026-12-30): he chose the song: "Goofy Attitude".
 - L8 (2026-12-30): "el aguita puede tener alguna animación simple de cuando tiras la lengua? así no queda tan estatico". Ripples on each lick, plus loose drops.
+- L9 (2026-12-30): "Sí, publicá": public repository, page, server and hub card. BotFather and secrets by him; video and posts are a separate OK.
