@@ -50,3 +50,7 @@ Publishing, BotFather, hub card and posts need Ignacio's separate OK.
 - L9 (2026-12-30): "Sí, publicá": public repository, page, server and hub card. BotFather and secrets by him; video and posts are a separate OK.
 - T7 published 2026-12-30: repo Ronda-32-Games/lick, Pages, Worker lick-api, D1 lick. The free plan's 5 cron triggers are taken, so the purge runs on the first request of the day and .github/workflows/daily.yml visits once a day. Pending: BOT_TOKEN, BotFather app, hub card.
 - 2026-12-30: BOT_TOKEN set by him, app t.me/ronda32games_bot/lick registered, session accepted in Telegram, hub card live. Pending: first real Daily from his phone; video and posts.
+- L10 (2026-12-30): his Daily reached the live server (one finished, validated round). After playing: "siento que falta hacer algo más, queda aburrido un
+  minuto de tap nmas a cantidad de moscas, qe podriamos meterle en el medio para variar un poco ?". Proposed four moments (golden fly, chili, conga,
+  double points); he answered "Sí, armala". Design in `docs/briefs/2026-12-30-moments-design.md`, built on branch `feat/round-moments`, rules
+  `lick-rules-2`. Bots, median: waiting for 3 flies 567 -> 693, random taps 56 -> 74. Not published: waits for his phone test and OK.

@@ -4,7 +4,7 @@
  * so everything waits for unlock(). If anything fails the game goes on in silence.
  */
 interface Store { get<T>(k: string): T | null; set(k: string, v: unknown): void }
-const NAMES = ['song', 'lick', 'gulp', 'miss', 'wasp', 'combo', 'start', 'tick', 'end'] as const;
+const NAMES = ['song', 'lick', 'gulp', 'miss', 'wasp', 'combo', 'start', 'tick', 'end', 'gold', 'cash', 'chili', 'conga', 'frenzy'] as const;
 export type SoundName = (typeof NAMES)[number];
 
 /** Beat of Ranuli's head: half the tempo of the song (140). */
@@ -63,7 +63,7 @@ export class Sound {
     this.play('start');
   }
 
-  /** Last ten seconds: faster music. */
+  /** Last ten seconds, or Ranuli on chili: faster music. */
   setHurry(on: boolean) {
     const rate = on ? HURRY : 1;
     if (rate === this.rate) return;
@@ -73,12 +73,14 @@ export class Sound {
   }
 
   /** One lick: slurp, a gulp per fly (each one higher), then what happened. Three flies or more end in a big swallow. */
-  lick(flies: number, wasp: boolean) {
+  lick(flies: number, wasp: boolean, { gold = false, chili = false } = {}) {
     this.play('lick', { semi: Math.random() * 2 - 1, vol: 0.7 });
     for (let i = 0; i < flies; i++) this.play('gulp', { semi: biteNote(i), at: 0.09 + i * 0.07 });
     if (wasp) this.play('wasp', { at: 0.1 });
-    else if (!flies) this.play('miss', { at: 0.08, vol: 0.7 });
+    else if (!flies && !chili) this.play('miss', { at: 0.08, vol: 0.7 });
     if (flies > 2) this.play('combo', { at: 0.1 + flies * 0.07, semi: flies > 3 ? -3 : 0 });
+    if (gold) this.play('cash', { at: 0.15 });
+    if (chili) this.play('chili', { at: 0.12 });
   }
 
   play(name: SoundName, { semi = 0, vol = 1, at = 0 } = {}) {

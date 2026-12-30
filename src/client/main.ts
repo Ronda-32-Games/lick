@@ -400,7 +400,7 @@ function frame(now: number) {
       drainEvents();
     }
     const left = secondsLeft(s);
-    sound.setHurry(left <= 10);
+    sound.setHurry(left <= 10 || s.ms < s.turboUntil);
     if (left <= 5 && left > 0 && left !== lastTick) { lastTick = left; sound.play('tick', { semi: 5 - left, vol: 0.8 }); }
     // let the last effects play before the result
     if (s.ended) { phase = 'ending'; setTimeout(() => { void finish(); }, END_DELAY_MS); }
@@ -415,9 +415,11 @@ function drainEvents() {
   const evs = s.events!;
   if (!evs.length) return;
   for (const e of evs) {
+    // the chili sounds when it is eaten, not when it arrives
+    if (e.type === 'moment') { sound.play(e.name === 'chili' ? 'gold' : e.name, e.name === 'chili' ? { semi: -5 } : {}); haptic('tap'); }
     if (e.type !== 'lick') continue;
-    haptic(e.wasp ? 'bad' : e.eaten.length > 2 ? 'good' : 'tap');
-    sound.lick(e.eaten.length, !!e.wasp);
+    haptic(e.wasp ? 'bad' : e.eaten.length > 2 || e.gold || e.chili ? 'good' : 'tap');
+    sound.lick(e.eaten.length, !!e.wasp, { gold: e.gold, chili: !!e.chili });
   }
   renderer.onEvents(evs);
   evs.length = 0;
@@ -447,12 +449,13 @@ let hudKey = '';
 function hud() {
   if (phase === 'menu' || phase === 'result' || phase === 'tutorial') return;
   const left = secondsLeft(s);
-  const key = `${s.score}|${left}|${s.biggest}|${phase}`;
+  const key = `${s.score}|${left}|${s.biggest}|${phase}|${s.frenzied}`;
   if (key !== hudKey) {
     hudKey = key;
     H.sc.textContent = String(s.score);
     H.t.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
     H.t.classList.toggle('hurry', left <= 10 && phase === 'playing');
+    H.sc.classList.toggle('x2', s.frenzied && !s.ended);
     H.best.textContent = String(s.biggest);
   }
   if (mode.test) {

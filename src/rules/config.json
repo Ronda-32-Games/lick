@@ -1,5 +1,5 @@
 {
-  "rulesVersion": "lick-rules-1",
+  "rulesVersion": "lick-rules-2",
   "tickMs": 20,
   "roundMs": 60000,
   "fieldW": 600,
@@ -19,5 +19,17 @@
   "waspPenaltyMs": 3000,
   "waspFromMs": [8000, 25000, 42000],
   "points": [0, 1, 3, 10, 25, 50, 100],
-  "maxTaps": 70
+  "goldMs": 12000,
+  "goldForMs": 5000,
+  "chiliMs": 24000,
+  "chiliForMs": 9000,
+  "turboMs": 4000,
+  "turboRechargeMs": 260,
+  "congaMs": 38000,
+  "congaLeadMs": 3000,
+  "congaStayMs": 5000,
+  "congaRings": [105, 140, 175, 210, 245, 278],
+  "congaSpeed": 58000,
+  "frenzyMs": 10000,
+  "maxTaps": 90
 }

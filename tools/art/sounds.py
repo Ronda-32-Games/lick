@@ -76,6 +76,11 @@ if __name__ == '__main__':
         'start': clip('start_251938', .75),
         'tick': clip('tick_a', .6),
         'end': clip('end_a', .7),
+        'gold': clip('gold_a', .55, 1.2),
+        'cash': clip('cash_a', .6, 1.6),
+        'chili': clip('fire_a', .75, 1.6),
+        'conga': clip('train_a', .6),
+        'frenzy': clip('horn_a', .55, 1),
     }
     for name, a in fx.items():
         write(OUT / name, a, 4, 22050)

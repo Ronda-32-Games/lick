@@ -8,7 +8,7 @@ for n in ('idle', 'left', 'right', 'open', 'smirk', 'ouch'):
     m = Image.new('L', im.size, 0); d = ImageDraw.Draw(m); d.rectangle((0, 0, 640, 440), fill=255); d.ellipse((190, 405, 450, 475), fill=255)
     im.putalpha(ImageChops.multiply(im.getchannel('A'), m.filter(ImageFilter.GaussianBlur(2))))
     im.crop((90, 60, 550, 490)).save(f'../../src/client/assets/img/{n}.webp', quality=80)
-for n in ('fly0', 'fly1', 'wasp0', 'wasp1'): Image.open(f'out/{n}.png').resize((192, 192), Image.LANCZOS).save(f'../../src/client/assets/img/{n}.webp', quality=80)
+for n in ('fly0', 'fly1', 'wasp0', 'wasp1', 'gold0', 'gold1', 'chili'): Image.open(f'out/{n}.png').resize((192, 192), Image.LANCZOS).save(f'../../src/client/assets/img/{n}.webp', quality=80)
 Image.open('out/pond.png').convert('RGB').save('../../src/client/assets/img/pond.webp', quality=70)
 # Idle loop: 32 frames, 8 x 4, same crop as the faces at 3/4 size.
 W, H = 381, 322; sheet = Image.new('RGBA', (W * 8, H * 4))

@@ -102,7 +102,7 @@ test('replay: accepts a real round, rejects tampering', () => {
   assert.equal(why(validate({ seed: 7, taps: [[0, 1.5, 470]] })), 'bad_taps');
   assert.equal(why(validate({ seed: 7, taps: [[59980, 700, 470]] })), 'tap_out_of_range');
   assert.equal(why(validate({ seed: -1, taps: [] })), 'bad_seed');
-  assert.equal(why(validate({ seed: 7, taps: Array(80).fill([0, 1, 1]) })), 'too_many_taps');
+  assert.equal(why(validate({ seed: 7, taps: Array(RULES.maxTaps + 1).fill([0, 1, 1]) })), 'too_many_taps');
 });
 
 test('replaying gives the same round, tap by tap', () => {
