@@ -1,0 +1,10 @@
+.dev.vars
+.wrangler/
+dist-worker/
+dist/
+node_modules/
+secrets.json
+spike/
+tools/art/out/
+tools/art/audio/
+__pycache__/

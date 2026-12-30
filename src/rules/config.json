@@ -1,0 +1,23 @@
+{
+  "rulesVersion": "lick-rules-1",
+  "tickMs": 20,
+  "roundMs": 60000,
+  "fieldW": 600,
+  "fieldH": 900,
+  "cx": 300,
+  "cy": 470,
+  "stretchY": 1.3,
+  "rings": [105, 150, 195, 240, 278],
+  "flies": 15,
+  "speedMin": 163,
+  "speedMax": 522,
+  "enterMs": 700,
+  "enterFrom": 420,
+  "reach": 30,
+  "deadZone": 20,
+  "rechargeMs": 900,
+  "waspPenaltyMs": 3000,
+  "waspFromMs": [8000, 25000, 42000],
+  "points": [0, 1, 3, 10, 25, 50, 100],
+  "maxTaps": 70
+}

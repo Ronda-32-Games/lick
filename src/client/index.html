@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Lick!</title>
+<meta name="description" content="Line up the flies and eat them all in one lick. 60 seconds, free, no download.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lick! · 60 seconds of flies">
+<meta property="og:description" content="Line up the flies and eat them all in one lick. 60 seconds, free, no download.">
+<meta property="og:image" content="https://ronda-32-games.github.io/lick/share-card.jpg">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="360">
+<meta property="og:url" content="https://ronda-32-games.github.io/lick/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B2A25">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600;700;800&family=Titan+One&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#0B2A25;--panel:#14403A;--ink:#F4FFE8;--lime:#C5F04A;--pink:#FF8FAB;--title:"Titan One","Arial Black",system-ui,sans-serif;--sans:"Figtree","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;pointer-events:none;font-variant-numeric:tabular-nums}
+#h-t{font-family:var(--title);font-size:26px;line-height:1.1;color:var(--ink);text-align:left;text-shadow:0 0 12px rgba(255,143,171,.6)}
+#h-t.hurry{color:var(--pink);animation:hurry .5s ease-in-out infinite alternate}
+@keyframes hurry{to{transform:scale(1.14)}}
+#h-sc{font-family:var(--title);font-size:48px;line-height:1;color:var(--lime);text-align:center;text-shadow:0 0 18px rgba(197,240,74,.55),0 3px 0 rgba(11,42,37,.8)}
+#h-best-box{text-align:right;font-weight:800;font-size:16px;line-height:1.3;letter-spacing:.06em;color:var(--ink)}
+#h-best-box b{display:block;font-family:var(--title);font-weight:400;font-size:20px;color:var(--lime);letter-spacing:.02em}
+#ms{position:fixed;left:0;right:0;bottom:0;padding:6px 16px calc(env(safe-area-inset-bottom,0px) + 6px);font:10px var(--mono);opacity:.85;display:flex;flex-wrap:wrap;gap:4px 12px;pointer-events:none;color:var(--ink);background:rgba(11,42,37,.85)}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 16px;text-align:center;background:linear-gradient(180deg,#0B2A25 0%,#14403A 70%,#1F5A50 100%);overflow-y:auto}
+.ov h1{margin:0;font-family:var(--title);font-weight:400;font-size:58px;line-height:1;letter-spacing:.01em;color:var(--lime);text-shadow:0 0 24px rgba(197,240,74,.45),0 5px 0 var(--pink)}
+.ov p{margin:0;max-width:34ch;line-height:1.45;font-size:16px;font-weight:700}
+.ov .big{font-family:var(--title);font-size:52px;line-height:1;color:var(--lime);text-shadow:0 0 22px rgba(197,240,74,.5),0 4px 0 var(--pink)}
+.hint{font-size:17px;font-weight:800;line-height:1.4;max-width:28ch}
+.hint b{color:var(--pink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font-family:var(--sans);font-size:17px;font-weight:800;letter-spacing:.05em;background:var(--lime);color:var(--bg);border:0;border-radius:999px;padding:13px 30px;cursor:pointer;min-width:132px;box-shadow:0 0 0 0 rgba(197,240,74,0),0 4px 0 #7E9E22;transition:box-shadow .15s,transform .1s}
+a.btn{display:inline-block;margin-top:6px;font-size:17px;font-weight:800;letter-spacing:.03em;background:var(--pink);color:var(--bg);border-radius:999px;padding:13px 26px;text-decoration:none}
+a.btn:active{transform:translateY(3px)}
+button:active{transform:translateY(3px);box-shadow:0 0 24px 5px rgba(197,240,74,.75),0 1px 0 #7E9E22}
+button.alt{background:rgba(20,64,58,.9);color:var(--ink);border:2px solid var(--lime);padding:11px 28px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+button.alt:active{box-shadow:0 0 22px 4px rgba(197,240,74,.55),0 1px 0 rgba(0,0,0,.35)}
+button:disabled{opacity:.4}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+#selftest pre{text-align:left;font:11px/1.6 var(--mono);max-width:100%;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
+[hidden]{display:none!important}
+.links{display:flex;gap:20px;justify-content:center;font-size:15px;font-weight:700;opacity:.85;margin-top:6px}
+.links a{color:var(--ink)}
+#m-daily{color:var(--lime);font-weight:800;font-size:17px}
+#m-banner{color:var(--pink);font-weight:800}
+#b-daily.hot{box-shadow:0 0 0 3px var(--pink),0 4px 0 #7E9E22}
+.board{width:min(330px,100%)}
+.tabs{display:flex;gap:6px;justify-content:center}
+button.tab{min-width:0;padding:6px 18px;font-size:15px;background:var(--panel);color:var(--ink);box-shadow:none;border:2px solid rgba(197,240,74,.45)}
+button.tab.on{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+.board .lines{margin:10px 0 0;background:rgba(20,64,58,.95);border:2px solid var(--lime);border-radius:18px;padding:4px 0;text-align:left;max-height:30vh;overflow-y:auto;touch-action:pan-y}
+.lines .empty{padding:10px 14px;font-size:15px;font-weight:700;text-align:center}
+.lines .r{display:flex;align-items:center;gap:10px;padding:7px 14px;font-size:16px;font-weight:700}
+.lines .r+.r{border-top:1px solid rgba(244,255,232,.14)}
+.lines .r i{font-style:normal;min-width:1.6em;color:var(--lime);font-weight:800}
+.lines .r span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lines .r b{font-family:var(--title);font-weight:400;font-size:18px;font-variant-numeric:tabular-nums}
+.lines .r.me{background:rgba(255,143,171,.22)}
+.lines .r.me span,.lines .r.me i{color:var(--pink)}
+#r-story{font-size:16px;font-weight:800;color:var(--ink)}
+#r-channel{display:block;margin-top:4px;font-size:15px;font-weight:700;color:var(--lime)}
+#r-mode{font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+#r-best{white-space:pre-line;font-size:17px;font-weight:800}
+.stats{display:flex;gap:8px;justify-content:center}
+.stats div{min-width:92px;padding:9px 10px 7px;background:rgba(20,64,58,.95);border:2px solid var(--lime);border-radius:16px}
+.stats b{display:block;font-family:var(--title);font-weight:400;font-size:28px;line-height:1.05;color:var(--ink)}
+.stats span{font-size:14px;font-weight:700}
+.stats .good b{color:var(--pink)}
+@media (max-height:600px){#result{gap:8px;padding:12px}#result a.btn{margin-top:0}}
+#tut{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 4vh);text-align:center;pointer-events:none}
+#tut #tut-go{pointer-events:auto}
+#tut .tag{font-family:var(--title);font-size:28px;letter-spacing:.04em;color:var(--lime);text-shadow:0 0 16px rgba(197,240,74,.5);margin-bottom:6px}
+#tut-go.ready{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07)}}
+#tut-cap{margin:0 0 auto;padding:10px 14px;max-width:30ch;font-size:18px;font-weight:800;line-height:1.35;min-height:3em;color:var(--ink);background:rgba(20,64,58,.94);border:2px solid var(--lime);border-radius:18px}
+#tut-finger{position:fixed;left:50%;top:60%;width:0;height:0;pointer-events:none}
+#tut-finger i{position:absolute;left:-22px;top:-8px;font-style:normal;font-size:46px;line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));transition:transform .15s}
+#tut-finger.press i{transform:translateY(-8px) scale(.9)}
+#tut-finger.flash i{filter:drop-shadow(0 0 16px var(--lime))}
+#m-head{width:min(210px,27vh);aspect-ratio:381/322;background:url(img/groove.webp) 0 0/800% 400% no-repeat}
+#m-head+h1{margin-top:-14px;font-size:72px}
+#r-face{height:min(120px,15vh);display:block}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><div id="h-t">1:00</div><div id="h-sc">0</div><div id="h-best-box"><b id="h-best">0</b>BEST LICK</div></div>
+<div id="ms" hidden></div>
+
+<div id="menu" class="ov">
+  <div id="m-head" aria-hidden="true"></div>
+  <h1>Lick!</h1>
+  <p class="hint">Tap to shoot the tongue. It eats every fly on the line.<br><b>More flies in one lick, many more points.</b></p>
+  <p id="m-banner" hidden></p>
+  <div class="row"><button id="b-daily" type="button">Daily</button><button id="b-practice" type="button">Practice</button></div>
+  <a id="m-telegram" class="btn" href="https://t.me/ronda32games_bot/lick" target="_blank" rel="noopener" hidden>Play the Daily in Telegram</a>
+  <p id="m-daily"></p>
+  <p id="m-note"></p>
+  <div id="m-board" class="board" hidden><div class="tabs"><button type="button" class="tab" data-t="group" hidden>Group</button><button type="button" class="tab" data-t="friends">Friends</button><button type="button" class="tab" data-t="world">World</button></div><div class="lines"></div></div>
+  <p class="links"><a id="l-sound" href="#">Sound: on</a><a id="l-alerts" href="#" hidden>Alerts: on</a><a id="l-privacy" href="privacy.html">Privacy</a></p>
+</div>
+
+<div id="tut" hidden>
+  <div class="tag">HOW TO PLAY</div>
+  <p id="tut-cap"></p>
+  <button id="tut-go" type="button" class="alt">Skip demo</button>
+  <div id="tut-finger"><i>👆</i></div>
+</div>
+
+<div id="pause" class="ov" hidden><h1>Paused</h1><p>Tap to keep playing.</p></div>
+
+<div id="result" class="ov" hidden>
+  <p id="r-mode"></p>
+  <img id="r-face" src="data:," alt="">
+  <div class="big" id="r-score"></div>
+  <div id="r-line" class="stats"></div>
+  <p id="r-best"></p>
+  <div class="row"><button id="b-again" type="button">Play again</button><button id="b-challenge" type="button" hidden>Challenge friends</button><button id="b-share" type="button" hidden>Share score</button><button id="b-menu" type="button" class="alt">Menu</button></div>
+  <p id="r-shared" role="status" hidden></p>
+  <a id="r-telegram" class="btn" href="https://t.me/ronda32games_bot/lick" target="_blank" rel="noopener" hidden>Beat your friends in Telegram</a>
+  <a id="r-story" href="#" hidden>Share to story</a>
+  <a id="r-channel" href="https://t.me/ronda32g">Join our channel: daily challenge &amp; top scores</a>
+  <div id="r-board" class="board" hidden><div class="tabs"><button type="button" class="tab" data-t="group" hidden>Group</button><button type="button" class="tab" data-t="friends">Friends</button><button type="button" class="tab" data-t="world">World</button></div><div class="lines"></div></div>
+</div>
+
+<div id="selftest" class="ov" hidden><h1>Self-test</h1><pre id="st-out"></pre><button id="b-st-close" type="button">Close</button></div>
+
+<script type="module" src="./game.js"></script>
+</body>
+</html>
