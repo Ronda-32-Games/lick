@@ -54,3 +54,5 @@ Publishing, BotFather, hub card and posts need Ignacio's separate OK.
   minuto de tap nmas a cantidad de moscas, qe podriamos meterle en el medio para variar un poco ?". Proposed four moments (golden fly, chili, conga,
   double points); he answered "Sí, armala". Design in `docs/briefs/2026-12-30-moments-design.md`, built on branch `feat/round-moments`, rules
   `lick-rules-2`. Bots, median: waiting for 3 flies 567 -> 693, random taps 56 -> 74. Not published: waits for his phone test and OK.
+- L11 (2026-12-30): after playing the trial: "ahora si r eva, publiquemos". Page and server published with `lick-rules-2` the same day, without waiting for
+  the day change: he was the only player so far. Spike deleted. Next, with his OK: video and posts.

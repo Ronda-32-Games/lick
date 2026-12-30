@@ -1,6 +1,7 @@
 # Design: moments of the round
 
-- Status: **approved by Ignacio on 2026-12-30** ("Sí, armala") as a local trial. Publishing needs his separate OK.
+- Status: **approved by Ignacio on 2026-12-30** ("Sí, armala") . Played and
+  published the same day.
 - Why: after playing the Daily he found that "queda aburrido un minuto de tap nomás". Only the wasps changed during a
   round, so second 50 felt like second 5.
 - Goal: every 10 to 12 seconds something changes the decision, always with the same tap.
@@ -25,6 +26,6 @@ Doubles stack: a golden fly in the last 10 seconds pays four times.
 3. Levels: they break the 60 second rhythm.
 
 ## Done when
-- [ ] Rules covered by tests; phone and server agree; random tapping still scores under a quarter of waiting for 3.
-- [ ] Each moment has its own look and sound, noticed without reading.
-- [ ] Ignacio plays it on his phone and says it is fun.
+- [x] Rules covered by tests; phone and server agree; random tapping still scores under a quarter of waiting for 3.
+- [x] Each moment has its own look and sound, noticed without reading.
+- [x] Ignacio plays it on his phone and says it is fun.
