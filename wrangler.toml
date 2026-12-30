@@ -21,7 +21,3 @@ database_name = "lick"
 # El workflow busca la base por nombre (o la crea) y pone acá su id antes de publicar.
 database_id = "__D1_ID__"
 migrations_dir = "migrations"
-
-# Daily purge (DEC-064, 06:17 UTC).
-[triggers]
-crons = ["17 6 * * *"]

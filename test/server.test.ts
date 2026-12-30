@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DAILY_ATTEMPTS, handle, purge, USER_TABLES, type Env } from '../src/server/worker.ts';
+import worker, { DAILY_ATTEMPTS, handle, purge, USER_TABLES, type Env } from '../src/server/worker.ts';
 import { signInitDataForTest } from '../src/server/telegram.ts';
 import { replay } from '../src/rules/index.ts';
 import { playBot } from '../tools/bot.ts';
@@ -193,6 +193,22 @@ test('purga diaria: partidas a los 30 días, jugador a los 12 meses sin entrar (
   await purge(env, T0 + 366 * DAY);
   assert.equal((env.DB.raw.prepare(`SELECT COUNT(*) AS n FROM users WHERE id = 10`).get() as any).n, 0);
   assert.equal((env.DB.raw.prepare(`SELECT COUNT(*) AS n FROM users WHERE id = 11`).get() as any).n, 1);
+});
+
+test('the first request of the day purges old data, after answering; the next ones do not', async () => {
+  const env = makeEnv(), { playDaily } = mk(env), later: Promise<unknown>[] = [];
+  const runs = () => (env.DB.raw.prepare(`SELECT COUNT(*) AS n FROM runs`).get() as any).n;
+  const visit = async () => {
+    const res = await worker.fetch(new Request('https://api.example.dev/api/health'), env, { waitUntil: p => { later.push(p); } });
+    assert.equal(res.status, 200);
+    await Promise.all(later);
+  };
+  await playDaily(10, Date.now() - 40 * DAY);
+  assert.equal(runs(), 1);
+  await visit();
+  assert.equal(runs(), 0);
+  await visit();
+  assert.equal(later.length, 1);
 });
 
 test('informes: con token, sin nombres; sin token no', async () => {

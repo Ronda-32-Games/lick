@@ -48,3 +48,4 @@ Publishing, BotFather, hub card and posts need Ignacio's separate OK.
 - L7 (2026-12-30): he chose the song: "Goofy Attitude".
 - L8 (2026-12-30): "el aguita puede tener alguna animación simple de cuando tiras la lengua? así no queda tan estatico". Ripples on each lick, plus loose drops.
 - L9 (2026-12-30): "Sí, publicá": public repository, page, server and hub card. BotFather and secrets by him; video and posts are a separate OK.
+- T7 published 2026-12-30: repo Ronda-32-Games/lick, Pages, Worker lick-api, D1 lick. The free plan's 5 cron triggers are taken, so the purge runs on the first request of the day and .github/workflows/daily.yml visits once a day. Pending: BOT_TOKEN, BotFather app, hub card.

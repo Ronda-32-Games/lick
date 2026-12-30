@@ -1,0 +1,12 @@
+# One visit a day, so the server purges old data (DEC-064) even if nobody plays.
+name: Daily purge
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --retry 5 --retry-all-errors "${{ vars.API_URL || 'https://lick-api.ronda32games.workers.dev' }}/api/health"

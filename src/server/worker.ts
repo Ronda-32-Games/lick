@@ -9,7 +9,7 @@
  *   POST /api/event     { initData, events: { app_seconds, ... } } → lo que avisa el juego
  *   POST /api/me/delete { initData }                      → borra todo lo de quien pide
  *   GET  /api/stats/<informe>.csv|.json   (Authorization: Bearer STATS_TOKEN) → planillas, sin nombres
- *   cron diario: borra según los plazos de DEC-064.
+ *   primera visita del día: borra según los plazos de DEC-064.
  *
  * Todo pedido del juego lleva initData de Telegram en el cuerpo. El juego manda el cuerpo como
  * text/plain para que el navegador no tenga que preguntar antes (CORS simple), y así también
@@ -427,11 +427,17 @@ export async function handle(req: Request, env: Env, deps: Deps = { now: () => D
   }
 }
 
+/** Last day this instance purged. A repeat from another instance is harmless. */
+let purgedDay = '';
+
 export default {
+  /** The account's free cron triggers are taken, so the first request of the day runs the purge, after answering. */
   fetch(req: Request, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
+    const now = Date.now(), day = utcDay(now);
+    if (purgedDay !== day) {
+      purgedDay = day;
+      ctx.waitUntil(purge(env, now).catch(e => { purgedDay = ''; console.error('purge', e); }));
+    }
     return handle(req, env, { now: () => Date.now(), defer: p => ctx.waitUntil(p) });
-  },
-  async scheduled(_ev: unknown, env: Env): Promise<void> {
-    await purge(env, Date.now());
   },
 };
