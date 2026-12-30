@@ -52,4 +52,4 @@ Art and sound: `tools/art/` (Blender for `ranuli.py`, `groove.py`, `bugs.py`; th
 
 ## Publishing
 
-Every push to `main` runs the tests and then publishes the page (GitHub Pages) and the server (Cloudflare Worker `lick-api`, database `lick`). It needs the `CLOUDFLARE_API_TOKEN`, `BOT_TOKEN` and `STATS_TOKEN` secrets.
+Every push to `main` runs the tests and publishes the page (GitHub Pages). The server (Cloudflare Worker `lick-api`, database `lick`) is published by the same workflow when the repository has the `CLOUDFLARE_API_TOKEN` secret; without it, from the PC with `npx wrangler deploy` (put the D1 id in `wrangler.toml` first, and do not commit it). The Worker needs the `BOT_TOKEN`, `TOKEN_SECRET`, `DAILY_SECRET` and `STATS_TOKEN` secrets.
