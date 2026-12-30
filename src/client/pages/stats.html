@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Lick! · Números</title>
 <style>
-:root { --bg:#151A2D; --card:#1D2440; --line:#2C355A; --ink:#F2EDE3; --ink2:#F2EDE3B3; --ink3:#F2EDE380; --mark:#C5F04A; }
+:root { --bg:#0B2A25; --card:#14403A; --line:#1F5A50; --ink:#F4FFE8; --ink2:#F4FFE8B3; --ink3:#F4FFE880; --mark:#C5F04A; }
 * { box-sizing: border-box; }
 body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
 main { max-width:960px; margin:0 auto; padding:20px 16px 48px; }
@@ -21,7 +21,7 @@ button.on { border-color:var(--mark); color:var(--mark); }
 .tile .s { color:var(--ink3); font-size:12px; }
 .chart { background:var(--card); border-radius:12px; padding:12px; position:relative; }
 svg { display:block; width:100%; height:180px; }
-.tip { position:absolute; pointer-events:none; background:#0d0b14; border:1px solid var(--line); border-radius:6px; padding:4px 8px; font-size:13px; display:none; white-space:nowrap; }
+.tip { position:absolute; pointer-events:none; background:#0B2A25; border:1px solid var(--line); border-radius:6px; padding:4px 8px; font-size:13px; display:none; white-space:nowrap; }
 .wrap { overflow-x:auto; background:var(--card); border-radius:12px; }
 table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; font-size:14px; }
 th, td { padding:7px 10px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
@@ -139,13 +139,13 @@ function render(ov, ret, pl, scores, design) {
   const max = Math.max(1, ...ov.map((r) => r.players));
   const step = (W - pad.l - pad.r) / ov.length, bw = Math.max(2, step - 2);
   const y = (v) => H - pad.b - (H - pad.t - pad.b) * v / max;
-  let g = `<line x1="${pad.l}" x2="${W - pad.r}" y1="${H - pad.b}" y2="${H - pad.b}" stroke="#2C355A"/>`;
-  g += `<text x="${pad.l - 6}" y="${pad.t + 8}" fill="#F2EDE380" font-size="11" text-anchor="end">${max}</text>`;
+  let g = `<line x1="${pad.l}" x2="${W - pad.r}" y1="${H - pad.b}" y2="${H - pad.b}" stroke="#1F5A50"/>`;
+  g += `<text x="${pad.l - 6}" y="${pad.t + 8}" fill="#F4FFE880" font-size="11" text-anchor="end">${max}</text>`;
   ov.forEach((r, i) => {
     const x = pad.l + i * step + 1, top = y(r.players), h = H - pad.b - top, rr = Math.min(4, h, bw / 2);
     if (h > 0) g += `<path d="M${x},${H - pad.b}V${top + rr}q0,-${rr} ${rr},-${rr}H${x + bw - rr}q${rr},0 ${rr},${rr}V${H - pad.b}Z" fill="#C5F04A"/>`;
     g += `<rect x="${pad.l + i * step}" y="${pad.t}" width="${step}" height="${H - pad.t - pad.b}" fill="transparent" data-i="${i}"/>`;
-    if (i === 0 || i === ov.length - 1) g += `<text x="${x + bw / 2}" y="${H - 5}" fill="#F2EDE380" font-size="11" text-anchor="${i ? 'end' : 'start'}">${r.day.slice(5)}</text>`;
+    if (i === 0 || i === ov.length - 1) g += `<text x="${x + bw / 2}" y="${H - 5}" fill="#F4FFE880" font-size="11" text-anchor="${i ? 'end' : 'start'}">${r.day.slice(5)}</text>`;
   });
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = g;

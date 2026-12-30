@@ -10,7 +10,8 @@
     "build:worker": "node tools/build.mjs --worker",
     "test": "node --import tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "golden": "node --import tsx tools/golden.ts"
+    "golden": "node --import tsx tools/golden.ts",
+    "local": "node --import tsx tools/local.ts"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

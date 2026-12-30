@@ -263,11 +263,11 @@ test('replay: un toque inventado, uno sin efecto o uno mal formado se rechazan; 
   // a claim that inflates the biggest is not the replay's result
   g = await fresh(31);
   assert.equal((await call('/api/finish', { token: g.token, taps: g.taps, claim: { ...g.claim, biggest: g.claim.biggest + 1 } }, end, 31)).data.reason, 'claim_mismatch');
-  // a tap on empty sky (the corner) has no effect: the client never sends those
+  // a tap on the frog has no effect: the client never sends those
   g = await fresh(32);
-  const empty = [[0, 1, 1], ...g.taps.filter(t => t[0] > 0)];
+  const empty = [[0, 300, 470], ...g.taps.filter(t => t[0] > 0)];
   assert.equal((await call('/api/finish', { token: g.token, taps: empty, claim: g.claim }, end, 32)).data.reason, 'tap_without_effect');
-  // taps that are not [ms, x, y] integers on the 40 ms grid
+  // taps that are not [ms, x, y] integers on the 20 ms grid
   g = await fresh(33);
   assert.equal((await call('/api/finish', { token: g.token, taps: [[0, 5]], claim: g.claim }, end, 33)).data.reason, 'bad_taps');
   g = await fresh(34);

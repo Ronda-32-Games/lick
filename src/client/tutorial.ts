@@ -7,8 +7,8 @@
 import { type Bug, bugPos, type GameState, newGame, RULES, step, tap } from '../rules/index.ts';
 import { aimPoint } from './render.ts';
 
-/** When the ghost licks (ms) and in which direction (angle units: 0 right, 1024 down, 3072 up). */
-export const LICKS = [{ ms: 3200, a: 3500 }, { ms: 7000, a: 1750 }] as const;
+/** When the ghost licks (ms), in which direction (angle units: 0 right, 1024 down, 3072 up) and how far out its hand waits, past the flies. */
+export const LICKS = [{ ms: 3200, a: 3500, hand: 325 }, { ms: 7000, a: 1750, hand: 285 }] as const;
 const AIM_MS = 1300, WASP_CAPTION_MS = 4400, DONE_MS = 7700;
 
 /** A bug that crosses angle `a` at time `ms`. */
@@ -45,10 +45,10 @@ export class TutorialRun {
     return l ? l.ms - this.s.ms : null;
   }
 
-  /** Where the hand points: the middle of the line it is about to lick. */
+  /** Where the hand points: the end of the line it is about to lick, so it covers no fly. */
   get target(): { x: number; y: number } {
     const l = LICKS[Math.min(this.next, LICKS.length - 1)]!;
-    return bugPos({ kind: 'fly', id: 0, r: 215, v: 0, a: l.a, born: -RULES.enterMs }, 0);
+    return bugPos({ kind: 'fly', id: 0, r: l.hand, v: 0, a: l.a, born: -RULES.enterMs }, 0);
   }
 
   /** The line to draw just before a lick. */

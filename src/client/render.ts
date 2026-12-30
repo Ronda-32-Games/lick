@@ -59,7 +59,7 @@ export class Renderer {
 
   reset(_s: GameState) { this.tongue = null; this.pops = []; this.faceT = 0; this.shake = 0; this.aim = null; }
 
-  go() { this.pops.push({ text: 'GO!', color: LIME, t: 0, y: 260, size: 120, life: 1.1 }); }
+  go() { this.pops.push({ text: 'GO!', color: LIME, t: 0, y: 130, size: 110, life: 1.1 }); }
 
   /** Screen point → tap. Only its direction counts, so it is moved to a fixed distance that is always inside the field. */
   fieldAt(clientX: number, clientY: number): { x: number; y: number } {
@@ -104,7 +104,8 @@ export class Renderer {
     this.faceT = Math.max(0, this.faceT - d);
     this.drawHead();
     this.drawRecharge(s, ms);
-    for (const b of s.bugs) this.drawBug(b, bugPos(b, ms), ms, false);
+    // wasps on top: a fly must never hide one
+    for (const kind of ['fly', 'wasp']) for (const b of s.bugs) if (b.kind === kind) this.drawBug(b, bugPos(b, ms), ms, false);
     this.drawTongue(d, ms);
     this.drawPops(d);
   }
