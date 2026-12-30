@@ -15,6 +15,8 @@ const HEAD = 0.4;
 const TONGUE_S = 0.3, OUT = 0.35, EMPTY_REACH = 390;
 
 interface Tongue { t: number; ux: number; uy: number; far: number; eaten: Hit[] }
+/** A ring on the water. A negative `t` waits; `flat` is its height over its width. */
+interface Ripple { x: number; y: number; t: number; life: number; from: number; to: number; power: number; flat: number }
 interface Pop { text: string; color: string; t: number; y: number; size: number; life: number }
 
 export class Renderer {
@@ -31,6 +33,8 @@ export class Renderer {
   private k = 1; private ox = 0; private oy = 0; private dpr = 1;
   private tongue: Tongue | null = null;
   private pops: Pop[] = [];
+  private ripples: Ripple[] = [];
+  private nextDrop = 1;
   private face: Face = 'idle'; private faceT = 0;
   private shake = 0; private time = 0;
 
@@ -57,7 +61,7 @@ export class Renderer {
     this.ox = (this.cv.width - RULES.fieldW * this.k) / 2; this.oy = (this.cv.height - RULES.fieldH * this.k) / 2;
   }
 
-  reset(_s: GameState) { this.tongue = null; this.pops = []; this.faceT = 0; this.shake = 0; this.aim = null; }
+  reset(_s: GameState) { this.tongue = null; this.pops = []; this.ripples = []; this.faceT = 0; this.shake = 0; this.aim = null; }
 
   go() { this.pops.push({ text: 'GO!', color: LIME, t: 0, y: 130, size: 110, life: 1.1 }); }
 
@@ -77,6 +81,7 @@ export class Renderer {
       this.tongue = { t: 0, ux: e.ux, uy: e.uy, far: e.far ? Math.max(e.far, 60) : EMPTY_REACH, eaten: e.eaten };
       this.face = e.wasp ? 'ouch' : n > 2 ? 'smirk' : e.ux < -0.4 ? 'left' : e.ux > 0.4 ? 'right' : 'idle';
       this.faceT = TONGUE_S + (e.wasp || n > 2 ? 0.9 : 0.35);
+      this.splash(this.tongue, !!e.wasp);
       if (e.wasp) { this.shake = 0.35; this.pop('-3 s', '#FF7A63', 165, 70); }
       if (n) this.pop(`+${e.points}`, n > 2 ? '#FFD84A' : INK, 235, 46 + n * 14);
     }
@@ -100,6 +105,7 @@ export class Renderer {
       x.strokeStyle = `rgba(214,255,240,${(1 - u) * 0.45})`; x.lineWidth = 3;
       this.ellipse(cx, cy + 60, r, r * 0.42);
     }
+    this.drawRipples(d);
     if (this.aim) this.drawAim(this.aim);
     this.faceT = Math.max(0, this.faceT - d);
     this.drawHead();
@@ -108,6 +114,37 @@ export class Renderer {
     for (const kind of ['fly', 'wasp']) for (const b of s.bugs) if (b.kind === kind) this.drawBug(b, bugPos(b, ms), ms, false);
     this.drawTongue(d, ms);
     this.drawPops(d);
+  }
+
+  /** The lick moves the water: a wave around Ranuli, a wake under the tongue and a splash at its tip. */
+  private splash(t: Tongue, wasp: boolean) {
+    const { cx, cy } = RULES, at = (r: number) => ({ x: cx + t.ux * r, y: cy + t.uy * r + 10 }), tip = TONGUE_S * OUT;
+    for (const wait of [0, 0.13]) this.ripples.push({ x: cx, y: cy + 60, t: -wait, life: 0.9, from: 60, to: 210, power: 0.75 - wait * 2, flat: 0.5 });
+    for (let r = 110; r < t.far - 30; r += 70) this.ripples.push({ ...at(r), t: -tip * (r / t.far), life: 0.55, from: 8, to: 38, power: 0.5, flat: 0.8 });
+    for (const wait of [0, 0.12]) this.ripples.push({ ...at(t.far), t: -tip - wait, life: 0.8, from: 10, to: wasp ? 110 : 80, power: 0.85 - wait * 2, flat: 0.8 });
+  }
+
+  /** Rings under the bugs: a light crest with a soft dark trough inside. Now and then a drop falls on its own. */
+  private drawRipples(d: number) {
+    const x = this.x;
+    this.nextDrop -= d;
+    if (this.nextDrop <= 0) {
+      this.nextDrop = 0.7 + Math.random() * 1.1;
+      const turn = Math.random() * Math.PI * 2, out = Math.sqrt(Math.random()); // open water only, not the lily pads
+      this.ripples.push({ x: RULES.cx + Math.cos(turn) * out * 215, y: RULES.cy + Math.sin(turn) * out * 260, t: 0, life: 1.8, from: 4, to: 46, power: 0.38, flat: 0.8 });
+    }
+    for (const p of this.ripples) {
+      p.t += d;
+      const u = p.t / p.life;
+      if (u <= 0 || u >= 1) continue;
+      const r = p.from + (p.to - p.from) * (1 - (1 - u) ** 2), a = p.power * (1 - u);
+      x.lineWidth = 1.5 + 4 * (1 - u);
+      x.strokeStyle = `rgba(6,60,54,${a * 0.45})`;
+      this.ellipse(p.x, p.y + 2, Math.max(1, r - 5), Math.max(1, r - 5) * p.flat);
+      x.strokeStyle = `rgba(226,255,246,${a})`;
+      this.ellipse(p.x, p.y, r, r * p.flat);
+    }
+    this.ripples = this.ripples.filter(p => p.t < p.life);
   }
 
   private pop(text: string, color: string, y: number, size: number) {
