@@ -224,7 +224,7 @@ async function finish() {
   lastResult = r;
   $('r-shared').hidden = true;
 
-  $('r-score').textContent = `${r.score} points`;
+  $('r-score').textContent = `${r.score} point${r.score === 1 ? '' : 's'}`;
   const stat = (n: number, one: string, many: string, good = false) => {
     const d = document.createElement('div');
     if (good && n > 0) d.className = 'good';

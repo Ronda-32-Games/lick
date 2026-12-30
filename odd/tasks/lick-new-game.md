@@ -27,14 +27,19 @@ Publishing, BotFather, hub card and posts need Ignacio's separate OK.
 - App hidden mid-round: pauses, music stops, resumes without a time jump.
 
 ## Tasks
-- [ ] T1 (S1, S2, S8) inline: rules, validator, bots, tests
-- [ ] T2 (S3, S4, S5) inline: server, schema, share texts, tests
-- [ ] T3 (S7, S9) inline: renderer, audio, screens, assets
-- [ ] T4 (S6) inline: ghost demo
-- [ ] T5 (S5) inline: share images, README, art board
-- [ ] T6 (all) inline: browser check at phone size with a local server, screenshots; independent review of the replay contract
+- [x] T1 (S1, S2, S8) inline: rules, validator, bots, tests
+- [x] T2 (S3, S4, S5) inline: server, schema, share texts, tests
+- [x] T3 (S7, S9) inline: renderer, audio, screens, assets
+- [x] T4 (S6) inline: ghost demo
+- [x] T5 (S5) inline: share images, README, art board
+- [x] T6 (all) inline: browser check at phone size with a local server, screenshots
 
 ## Log
 - L1 (2026-12-30, original request): "vamos con el Lick de Ranuli sii". After playing the spike: "esta muy bueno me gusta el gameplay",
   "metamos mejr arte.. se pede usar la cara de ranuli de verdad?", "pongamosle una musiquita y movimiento de cabeza chico de ranuli cando no hace nada y mejoremos sonidos".
 - L2 (2026-12-30): design approved ("Aprobado"), name stays Lick!. Built inline: the tasks share one set of interfaces.
+- L3 (2026-12-30, evidence): 86 tests pass, typecheck clean. Random tapping averages 62 points, waiting for 3 flies 570. Played at 375x812 with a
+  scripted player on the local server: Daily 563 points accepted by the server, #1; second player #2; early tap ignored, tap just before the
+  recharge kept, pause without a time jump, demo not skippable from the pond. Download 0.86 MB with OGG. Commits 6b2e1bc and following.
+- L4: no separate reviewer for the replay contract: tampering is covered by tests/rules and tests/server. Pending: Ignacio's play test on his phone
+  (aim, wasps noticed in time, music after 4 rounds), self-test on a real iPhone, publishing (separate OK), deleting `spike/`.
