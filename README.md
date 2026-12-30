@@ -39,7 +39,7 @@ npm run build
 npm run golden      # new reference rounds: only when the rules change (bump rulesVersion)
 ```
 
-Art and sound: `tools/art/` (Blender for `ranuli.py`, `groove.py`, `bugs.py`; then `pack.py`, `audio.py`, `share.py` with Python). `out/` and `audio/` there are intermediate files and stay out of git.
+Art and sound: `tools/art/` (Blender for `ranuli.py`, `groove.py`, `bugs.py`; then `pack.py`, `share.py` with Python). Sounds are CC0 recordings from public libraries, credited in `CREDITS.md` and prepared by `sounds.py`. `out/` and `audio/` there are intermediate files and stay out of git.
 
 ## Test mode
 

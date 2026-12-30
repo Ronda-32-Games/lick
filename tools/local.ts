@@ -2,6 +2,7 @@
  * The whole game on this PC, server included: page, API and a database in memory.
  * It stands in for Telegram with test players (?u=2 is another player), so the Daily, the rankings and
  * the share card work without publishing anything. Nothing leaves the machine.
+ * ?song=goofy or ?song=fridge plays another song from tools/art/audio, to compare; ?song=banana goes back.
  *   npm run local   → http://localhost:8043/  (same address with this PC's IP from a phone on the same Wi-Fi)
  */
 import { createServer } from 'node:http';
@@ -53,9 +54,16 @@ createServer(async (req, res) => {
       res.end(Buffer.from(await out.arrayBuffer()));
       return;
     }
-    if (url.pathname === '/') { res.writeHead(200, { 'Content-Type': TYPES['.html']!, 'Cache-Control': 'no-store' }); res.end(await page(url)); return; }
-    const file = resolve(DIST, `.${decodeURIComponent(url.pathname)}`);
-    if (!file.startsWith(DIST + sep) || !existsSync(file)) { res.writeHead(404); res.end(); return; }
+    if (url.pathname === '/') {
+      const pick = url.searchParams.get('song');
+      res.writeHead(200, { 'Content-Type': TYPES['.html']!, 'Cache-Control': 'no-store', ...(pick && /^[a-z]+$/.test(pick) ? { 'Set-Cookie': `song=${pick}` } : {}) });
+      res.end(await page(url));
+      return;
+    }
+    const song = /song=([a-z]+)/.exec(req.headers.cookie ?? '')?.[1];
+    const other = `tools/art/audio/${song}${extname(url.pathname)}`;
+    const file = url.pathname.startsWith('/snd/song.') && song && existsSync(other) ? resolve(other) : resolve(DIST, `.${decodeURIComponent(url.pathname)}`);
+    if (!(file.startsWith(DIST + sep) || file === resolve(other)) || !existsSync(file)) { res.writeHead(404); res.end(); return; }
     res.writeHead(200, { 'Content-Type': TYPES[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
     res.end(readFileSync(file));
   } catch (e) { console.error(e); if (!res.headersSent) res.writeHead(500); res.end(); }

@@ -1,5 +1,5 @@
 /**
- * Sound: a rendered music loop and rendered effects (tools/art/audio.py).
+ * Sound: a music loop and recorded effects, all CC0 (tools/art/sounds.py, CREDITS.md).
  * OGG first; phones that cannot decode it get the WAV version. Browsers only start audio after a tap,
  * so everything waits for unlock(). If anything fails the game goes on in silence.
  */
@@ -7,9 +7,10 @@ interface Store { get<T>(k: string): T | null; set(k: string, v: unknown): void 
 const NAMES = ['song', 'lick', 'gulp', 'miss', 'wasp', 'combo', 'start', 'tick', 'end'] as const;
 export type SoundName = (typeof NAMES)[number];
 
-export const BPM = 112;
+/** Beat of Ranuli's head: half the tempo of the song (64 nods in its 45 s loop). */
+export const BPM = (64 / 45) * 60;
 const MUSIC = { play: 0.4, menu: 0.2 }, SFX = 0.75, HURRY = 1.12;
-/** Semitones of each bite of one lick: a rising C major arpeggio, in key with the music. */
+/** Semitones of each bite of one lick: a rising arpeggio. */
 const BITES = [0, 4, 7, 12, 16, 19, 24];
 export const biteNote = (i: number): number => BITES[Math.min(i, BITES.length - 1)]!;
 
@@ -71,13 +72,13 @@ export class Sound {
     if (this.music) this.music.playbackRate.value = rate;
   }
 
-  /** One lick: slap, a bite per fly (each one higher), then what happened. */
+  /** One lick: slurp, a gulp per fly (each one higher), then what happened. Three flies or more end in a big swallow. */
   lick(flies: number, wasp: boolean) {
     this.play('lick', { semi: Math.random() * 2 - 1, vol: 0.7 });
     for (let i = 0; i < flies; i++) this.play('gulp', { semi: biteNote(i), at: 0.09 + i * 0.07 });
     if (wasp) this.play('wasp', { at: 0.1 });
     else if (!flies) this.play('miss', { at: 0.08, vol: 0.7 });
-    if (flies > 2) this.play('combo', { at: 0.1 + flies * 0.07, semi: flies > 3 ? 5 : 0 });
+    if (flies > 2) this.play('combo', { at: 0.1 + flies * 0.07, semi: flies > 3 ? -3 : 0 });
   }
 
   play(name: SoundName, { semi = 0, vol = 1, at = 0 } = {}) {

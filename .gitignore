@@ -8,3 +8,5 @@ spike/
 tools/art/out/
 tools/art/audio/
 __pycache__/
+tools/art/songs/goofy.ogg
+tools/art/songs/fridge.ogg
