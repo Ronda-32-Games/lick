@@ -2,7 +2,7 @@
  * The whole game on this PC, server included: page, API and a database in memory.
  * It stands in for Telegram with test players (?u=2 is another player), so the Daily, the rankings and
  * the share card work without publishing anything. Nothing leaves the machine.
- * ?song=goofy or ?song=fridge plays another song from tools/art/audio, to compare; ?song=banana goes back.
+ * ?song=banana or ?song=fridge plays another song from tools/art/audio, to compare; ?song=goofy goes back.
  *   npm run local   → http://localhost:8043/  (same address with this PC's IP from a phone on the same Wi-Fi)
  */
 import { createServer } from 'node:http';

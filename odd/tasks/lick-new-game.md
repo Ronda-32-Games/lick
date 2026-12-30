@@ -45,3 +45,4 @@ Publishing, BotFather, hub card and posts need Ignacio's separate OK.
   (aim, wasps noticed in time, music after 4 rounds), self-test on a real iPhone, publishing (separate OK), deleting `spike/`.
 - L5: Engram mirror pending (its project detection is ambiguous from this workspace); this file is the source.
 - L6 (2026-12-30, his words): "loos sonidos bajate de galeria publica están medio tristes los del jeugo y la musica tmb perdon". Song and effects replaced by CC0 recordings (CREDITS.md); two other songs to compare on the local server with ?song=goofy and ?song=fridge.
+- L7 (2026-12-30): he chose the song: "Goofy Attitude".

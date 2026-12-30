@@ -1,14 +1,15 @@
 """Builds the game's sounds from the CC0 recordings in sources/ and songs/ (see CREDITS.md).
 Trims, balances and mixes the effects, and cuts each song into a loop that repeats without a seam.
-Run: python tools/art/sounds.py [banana|goofy|fridge]   (the song that ships; the others go to audio/ for comparing)"""
+Run: python tools/art/sounds.py [goofy|banana|fridge]   (the song that ships; the others go to audio/ for comparing)"""
 import pathlib, subprocess, sys
 import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 OUT, TRY = HERE.parents[1] / 'src/client/assets/snd', HERE / 'audio'
 SR = 44100
-# song: (loop start, loop length) in seconds, the length refined to the sample, and its level
-SONGS = {'banana': (74.6, 45.0, .16), 'goofy': (14.02, 48.0, .16), 'fridge': (115.6, 70.45, .22)}
+# song: (loop start, loop length) in seconds, and its level. goofy: 40 bars at 140 BPM, longer than a round,
+# so the repeat is only heard in the menu
+SONGS = {'banana': (74.6, 45.0, .16), 'goofy': (15.37, 40 * 240 / 140, .16), 'fridge': (115.6, 70.45, .22)}
 
 
 def read(path):
@@ -52,6 +53,8 @@ def loop(name):
 
     rough = max(range(int((length - .06) * SR), int((length + .06) * SR), 4), key=match)
     d = max(range(rough - 4, rough + 5), key=match)
+    if match(d) < .9:
+        d = round(length * SR)  # played by hand, not copied: trust the bar count
     out, k = a[i:i + d].copy(), int(.02 * SR)
     fade = np.linspace(0, 1, k)
     out[-k:] = out[-k:] * (1 - fade) + a[i - k:i] * fade  # ends exactly as the start was approached
@@ -62,7 +65,7 @@ def loop(name):
 
 
 if __name__ == '__main__':
-    ship = sys.argv[1] if len(sys.argv) > 1 else 'banana'
+    ship = sys.argv[1] if len(sys.argv) > 1 else 'goofy'
     TRY.mkdir(exist_ok=True)
     fx = {
         'lick': clip('lick_a', .8),

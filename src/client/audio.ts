@@ -7,8 +7,8 @@ interface Store { get<T>(k: string): T | null; set(k: string, v: unknown): void 
 const NAMES = ['song', 'lick', 'gulp', 'miss', 'wasp', 'combo', 'start', 'tick', 'end'] as const;
 export type SoundName = (typeof NAMES)[number];
 
-/** Beat of Ranuli's head: half the tempo of the song (64 nods in its 45 s loop). */
-export const BPM = (64 / 45) * 60;
+/** Beat of Ranuli's head: half the tempo of the song (140). */
+export const BPM = 70;
 const MUSIC = { play: 0.4, menu: 0.2 }, SFX = 0.75, HURRY = 1.12;
 /** Semitones of each bite of one lick: a rising arpeggio. */
 const BITES = [0, 4, 7, 12, 16, 19, 24];
